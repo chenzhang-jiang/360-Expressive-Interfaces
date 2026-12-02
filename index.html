@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>UNWIND</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="space" aria-label="Interactive game canvas"></canvas>
+
+        <header>
+            <button id="sound" aria-label="Turn sound on" aria-pressed="false">
+                <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                    <path d="M3 11 H9 L17 4 V28 L9 21 H3 Z" fill="currentColor"/>
+                    <g id="soundWaves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden>
+                        <path d="M21 10 Q27 16 21 22 M25 5 Q36 16 25 27"/>
+                    </g>
+                    <path id="soundMute" d="M21 12 L29 20 M29 12 L21 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button id="help" hidden aria-label="Show instructions">?</button>
+            <button id="skip" hidden>Skip</button>
+            <button id="home" hidden>Home</button>
+        </header>
+
+        <section id="intro">
+            <h1>UNWIND</h1>
+            <p>Take a moment for yourself.</p>
+            <button id="begin">Start Journey</button>
+            <button id="chooseGame">Choose a Game</button>
+        </section>
+
+        <section id="gameMenu" hidden>
+            <h2>Choose your experience</h2>
+            <div id="gameChoices">
+                <button id="catchGame">Catch</button>
+                <button id="popGame">Pop</button>
+                <button id="followGame">Follow</button>
+                <button id="drawGame">Draw</button>
+            </div>
+            <button id="backHome">Back</button>
+        </section>
+
+        <button id="hint" aria-label="Dismiss instruction"></button>
+        <p id="levelLabel" hidden></p>
+        <section id="levelMessage" hidden>
+            <h2 id="levelTitle">Well done!</h2>
+            <p id="levelText"></p>
+            <button id="nextLevel">Continue</button>
+        </section>
+        <button id="driftNext" hidden>Paint your universe</button>
+
+        <div id="studio" hidden>
+            <button id="lines" aria-pressed="false">Connect stars: off</button>
+            <button id="pauseDraw">Pause drawing</button>
+            <button id="clear">Clear</button>
+            <button id="save">Save artwork</button>
+        </div>
+
+        <section id="archive" hidden>
+            <h2>Your little universe.</h2>
+            <div id="cards"></div>
+            <div class="archiveActions">
+                <button id="return">Paint again</button>
+                <button id="playAgain">Play again</button>
+            </div>
+        </section>
+
+        <audio id="music" loop preload="auto" src="assets/ambient.mp3"></audio>
+        <audio id="pop" preload="auto" src="assets/pop.mp3"></audio>
+        <audio id="success" preload="auto" src="assets/success.mp3"></audio>
+        <script src="assets/artwork-background.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

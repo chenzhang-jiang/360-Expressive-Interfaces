@@ -1,0 +1,218 @@
+* {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #10132f;
+    color: #fff5ff;
+    font-family: Arial, sans-serif;
+}
+h1, h2, #hint, #gameChoices button {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    touch-action: none;
+    cursor: crosshair;
+}
+.stage-1 { background-image: url("assets/space-1.jpg"); }
+.stage-2 { background-image: url("assets/space-2.jpg"); }
+.stage-3 { background-image: url("assets/space-3.jpg"); }
+.stage-4, .stage-5 { background-image: url("assets/space-4.jpg"); }
+button {
+    font: inherit;
+    color: inherit;
+    background: #17152e99;
+    border: 1px solid #c7bcf4aa;
+    border-radius: 30px;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: background-color 0.25s, opacity 0.4s;
+}
+button:hover, button:focus-visible {
+    background-color: #8d75c999;
+    outline: 1px solid #eee4ff;
+}
+header {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+#sound {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+}
+#intro, #gameMenu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 64px 16px 24px;
+    overflow: auto;
+}
+#intro {
+    background-color: #1a123747;
+    text-shadow: 0 2px 15px #19103b;
+}
+#intro h1 {
+    font-size: 90px;
+    letter-spacing: 12px;
+    margin: 0;
+}
+#intro p { margin: 0 0 20px; }
+#intro button { width: 200px; }
+#gameMenu {
+    background: #10132f url("assets/space-1.jpg") center / cover;
+    z-index: 10;
+}
+h2 { font-size: 36px; margin: 10px 0; }
+#gameChoices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 620px;
+    margin: 20px 0;
+}
+#gameChoices button {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    font-size: 24px;
+    background-color: #b79aff44;
+}
+#gameChoices button:hover { background-color: #b79aff99; }
+#hint, #levelMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 90%;
+    background-color: #66558ee8;
+    border: 1px solid #e3d6ff;
+    z-index: 5;
+}
+#hint {
+    font-size: 20px;
+    padding: 16px 24px;
+    opacity: 0;
+    pointer-events: none;
+}
+#hint.visible { opacity: 1; pointer-events: auto; }
+#levelMessage {
+    width: 330px;
+    padding: 26px;
+    border-radius: 36px;
+    z-index: 8;
+}
+#levelMessage h2 { font-size: 30px; }
+#levelLabel {
+    position: fixed;
+    left: 20px;
+    top: 16px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+#studio, #driftNext {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+#studio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 95%;
+    font-size: 13px;
+}
+#archive {
+    position: fixed;
+    inset: 65px 0 0;
+    overflow: auto;
+    background: #10132eea;
+    padding: 4vh 5vw;
+    text-align: center;
+}
+#archive h2 {
+    font: normal clamp(25px,5vw,55px) Georgia;
+    margin: 12px 0 25px;
+}
+#cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+.artcard {
+    background: #eee9f2;
+    color: #20223e;
+    padding: 12px;
+    width: min(370px,100%);
+    text-align: left;
+}
+.artcard img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.artcard p {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+.artcard a {
+    color: #343659;
+    font-size: 12px;
+}
+
+.archiveActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+[hidden] { display: none !important; }
+@media screen and (max-width: 600px) {
+    #intro h1 { font-size: 42px; letter-spacing: 6px; }
+    #intro p { font-size: 14px; }
+    h2 { font-size: 27px; }
+    #gameChoices { max-width: 280px; gap: 15px; }
+    #gameChoices button { width: 100px; height: 100px; font-size: 20px; }
+    #hint { font-size: 16px; width: 90%; }
+    #studio { bottom: 12px; font-size: 12px; }
+    #studio button { padding: 9px 12px; }
+    .artcard { padding: 12px; }
+    header { right: 8px; top: 8px; gap: 4px; }
+    header button { font-size: 11px; padding: 8px; }
+    #levelLabel { top: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none; }
+}
